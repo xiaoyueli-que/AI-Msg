@@ -31,16 +31,16 @@ export default async function PostsPage({ searchParams }: Props) {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-slate-900">全部文章</h1>
-      <p className="mt-2 text-sm text-slate-500">共 {posts.length} 篇</p>
+      <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">全部文章</h1>
+      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">共 {posts.length} 篇</p>
 
       {/* 栏目切换 */}
       <div className="mt-6 flex flex-wrap gap-2 text-sm">
-        <Link href="/posts" className={!section ? "rounded-md bg-sky-600 px-3 py-1.5 font-medium text-white" : "rounded-md border border-slate-300 bg-white px-3 py-1.5 text-slate-700 transition hover:border-sky-300"}>
+        <Link href="/posts" className={!section ? "rounded-md bg-sky-600 px-3 py-1.5 font-medium text-white" : "rounded-md border border-slate-300 dark:border-slate-700 bg-white px-3 py-1.5 text-slate-700 dark:text-slate-300 transition hover:border-sky-300"}>
           全部
         </Link>
         {SECTIONS.map((s) => (
-          <Link key={s.slug} href={"/posts?section=" + s.slug} className={section === s.slug ? "rounded-md bg-sky-600 px-3 py-1.5 font-medium text-white" : "rounded-md border border-slate-300 bg-white px-3 py-1.5 text-slate-700 transition hover:border-sky-300"}>
+          <Link key={s.slug} href={"/posts?section=" + s.slug} className={section === s.slug ? "rounded-md bg-sky-600 px-3 py-1.5 font-medium text-white" : "rounded-md border border-slate-300 dark:border-slate-700 bg-white px-3 py-1.5 text-slate-700 dark:text-slate-300 transition hover:border-sky-300"}>
             {s.name}
           </Link>
         ))}
@@ -49,7 +49,7 @@ export default async function PostsPage({ searchParams }: Props) {
       {/* 当前筛选条件 */}
       {(tag || category) && (
         <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-slate-500">筛选：</span>
+          <span className="text-slate-500 dark:text-slate-400">筛选：</span>
           {tag && (
             <Link href={buildHref({ section, category })} className="rounded-full bg-sky-100 px-3 py-1 text-sky-800 transition hover:bg-sky-200">
               #{tag} ✕
@@ -60,12 +60,12 @@ export default async function PostsPage({ searchParams }: Props) {
               {category} ✕
             </Link>
           )}
-          <Link href="/posts" className="text-xs text-slate-400 underline underline-offset-2 hover:text-slate-600">清除全部</Link>
+          <Link href="/posts" className="text-xs text-slate-400 dark:text-slate-500 underline underline-offset-2 hover:text-slate-600 dark:text-slate-400">清除全部</Link>
         </div>
       )}
 
       {posts.length === 0 ? (
-        <p className="mt-10 text-sm text-slate-500">这个筛选条件下还没有文章。</p>
+        <p className="mt-10 text-sm text-slate-500 dark:text-slate-400">这个筛选条件下还没有文章。</p>
       ) : (
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {posts.map((p) => <PostCard key={p.slug} post={p} />)}

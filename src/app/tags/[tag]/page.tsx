@@ -22,8 +22,8 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-slate-900">#{decoded}</h1>
-      <p className="mt-2 text-sm text-slate-500">共 {posts.length} 篇文章</p>
+      <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">#{decoded}</h1>
+      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">共 {posts.length} 篇文章</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         {posts.map((p) => <PostCard key={p.slug} post={p} />)}
       </div>

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -9,22 +11,15 @@ body {
   @apply antialiased;
 }
 
-/* ---- 文章正文排版（手写，替代 @tailwindcss/typography） ---- */
+/* ============ 文章正文排版（手写） ============ */
 .prose {
   line-height: 1.85;
   font-size: 1rem;
   color: rgb(51 65 85);
 }
-.prose > :first-child {
-  margin-top: 0;
-}
-.prose > :last-child {
-  margin-bottom: 0;
-}
-.prose h1,
-.prose h2,
-.prose h3,
-.prose h4 {
+.prose > :first-child { margin-top: 0; }
+.prose > :last-child { margin-bottom: 0; }
+.prose h1, .prose h2, .prose h3, .prose h4 {
   font-weight: 600;
   color: rgb(15 23 42);
   line-height: 1.4;
@@ -78,34 +73,23 @@ body {
   font-size: 0.9em;
   line-height: 1.6;
 }
-.prose pre code {
-  background: transparent;
-  color: inherit;
-  padding: 0;
-  font-size: 1em;
-}
-.prose table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1.25em 0;
-  font-size: 0.95em;
-  display: block;
-  overflow-x: auto;
-}
-.prose th {
-  background: rgb(248 250 252);
-  font-weight: 600;
-}
-.prose th,
-.prose td {
-  border: 1px solid rgb(226 232 240);
-  padding: 0.5em 0.75em;
-  text-align: left;
-}
-.prose hr {
-  border: 0;
-  border-top: 1px solid rgb(226 232 240);
-  margin: 2em 0;
-}
+.prose pre code { background: transparent; color: inherit; padding: 0; font-size: 1em; }
+.prose table { width: 100%; border-collapse: collapse; margin: 1.25em 0; font-size: 0.95em; display: block; overflow-x: auto; }
+.prose th { background: rgb(248 250 252); font-weight: 600; }
+.prose th, .prose td { border: 1px solid rgb(226 232 240); padding: 0.5em 0.75em; text-align: left; }
+.prose hr { border: 0; border-top: 1px solid rgb(226 232 240); margin: 2em 0; }
 .prose img { border-radius: 0.5rem; }
 .prose strong { color: rgb(15 23 42); }
+
+/* ============ 暗色模式覆盖 ============ */
+.dark .prose { color: rgb(203 213 225); }
+.dark .prose h1, .dark .prose h2, .dark .prose h3, .dark .prose h4,
+.dark .prose strong { color: rgb(241 245 249); }
+.dark .prose h2 { border-bottom-color: rgb(51 65 85); }
+.dark .prose a { color: rgb(56 189 248); text-decoration-color: rgb(7 89 133); }
+.dark .prose a:hover { color: rgb(125 211 252); }
+.dark .prose blockquote { background: rgb(15 23 42); color: rgb(148 163 184); }
+.dark .prose code { background: rgb(30 41 59); color: rgb(253 164 175); }
+.dark .prose th { background: rgb(30 41 59); }
+.dark .prose th, .dark .prose td { border-color: rgb(51 65 85); }
+.dark .prose hr { border-top-color: rgb(51 65 85); }

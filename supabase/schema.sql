@@ -58,5 +58,7 @@ insert into feeds (title, url, category) values
   ('arXiv cs.AI', 'https://rss.arxiv.org/rss/cs.AI', '论文'),
   ('Hugging Face Blog', 'https://huggingface.co/blog/feed.xml', '博客'),
   ('The Gradient', 'https://thegradient.pub/rss/', '深度'),
-  ('Simon Willison', 'https://simonwillison.net/atom/everything/', '博客')
+  ('Simon Willison', 'https://simonwillison.net/atom/everything/', '博客'),
+  ('少数派', 'https://sspai.com/feed', '中文'),
+  ('IT之家', 'https://www.ithome.com/rss/', '中文')
 on conflict (url) do nothing;

@@ -19,8 +19,8 @@ export default function SearchPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-slate-900">搜索</h1>
-      <p className="mb-6 mt-2 text-sm text-slate-500">在全部文章的标题与正文中检索（客户端即时搜索，支持中文）</p>
+      <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">搜索</h1>
+      <p className="mb-6 mt-2 text-sm text-slate-500 dark:text-slate-400">在全部文章的标题与正文中检索（客户端即时搜索，支持中文）</p>
       <SearchClient docs={docs} />
     </div>
   );
