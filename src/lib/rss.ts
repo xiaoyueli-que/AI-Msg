@@ -7,6 +7,11 @@ interface FeedRow {
   url: string;
 }
 
+/** 针对特定源的采集条数上限（匹配到则每次只入库最新 N 条） */
+const FEED_LIMITS: { match: RegExp; limit: number }[] = [
+  { match: /arxiv\.org/, limit: 30 },
+];
+
 export interface CollectResult {
   feeds: number;
   inserted: number;
@@ -33,8 +38,16 @@ export async function collectFeeds(): Promise<CollectResult> {
   for (const feed of rows) {
     try {
       const parsed = await parser.parseURL(feed.url);
-      const items = parsed.items ?? [];
+      let items = parsed.items ?? [];
       if (items.length === 0) continue;
+
+      // 应用条数上限（如 arXiv 每天论文太多，只留最新 N 篇）
+      for (const rule of FEED_LIMITS) {
+        if (rule.match.test(feed.url)) {
+          items = items.slice(0, rule.limit);
+          break;
+        }
+      }
 
       // 取该 feed 已有 url 做去重（避免重复插入、覆盖状态）
       const { data: existing } = await sb.from("items").select("url").eq("feed_id", feed.id);
