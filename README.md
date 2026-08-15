@@ -79,6 +79,6 @@ npm run build     # 生产构建
 ## 路线图
 
 - ✅ Phase 1：静态内容站
-- 🔄 Phase 2：RSS 自动采集（代码完成，待配 Supabase）
-- ⬜ Phase 3：AI 处理（DeepSeek 摘要/翻译/打标签，见 `.env.example`）
+- ✅ Phase 2：RSS 自动采集
+- 🔄 Phase 3：AI 处理（DeepSeek 摘要/翻译/打标签，代码完成，待配 `DEEPSEEK_API_KEY`）
 - ⬜ Phase 4：打磨（暗色模式、SEO/OG、性能）

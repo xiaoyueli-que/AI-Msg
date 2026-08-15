@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import { collectFeeds } from "@/lib/rss";
+import { processPendingItems } from "@/lib/ai";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 /**
- * Vercel Cron 定时调用的采集入口。
- * 如果设置了 CRON_SECRET，Vercel 会自动带上 Authorization: Bearer <CRON_SECRET>，
- * 这里校验它，防止外部随意触发。
+ * Vercel Cron 定时调用：先采集 RSS，再对新增条目做 AI 处理。
+ * 手动触发可用 ?limit=200 处理更多存量条目。
  */
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
@@ -18,8 +19,10 @@ export async function GET(req: Request) {
   }
 
   try {
-    const result = await collectFeeds();
-    return NextResponse.json({ ok: true, ...result });
+    const collect = await collectFeeds();
+    const limit = Math.min(Number(new URL(req.url).searchParams.get("limit") || "20"), 60);
+    const process = await processPendingItems(limit, 4);
+    return NextResponse.json({ ok: true, collect, process });
   } catch (e) {
     return NextResponse.json(
       { ok: false, error: e instanceof Error ? e.message : String(e) },

@@ -11,6 +11,9 @@ interface NewsItem {
   url: string;
   published_at: string | null;
   summary_ai: string | null;
+  translated_title: string | null;
+  tags_ai: string[] | null;
+  category_ai: string | null;
   content_html: string | null;
 }
 
@@ -36,7 +39,7 @@ export default async function NewsPage() {
     const sb = getSupabase();
     const { data: itemsData, error: itemErr } = await sb
       .from("items")
-      .select("id, feed_id, title, url, published_at, summary_ai, content_html")
+      .select("id, feed_id, title, url, published_at, summary_ai, translated_title, tags_ai, category_ai, content_html")
       .order("published_at", { ascending: false, nullsFirst: false })
       .limit(100);
     if (itemErr) throw new Error(itemErr.message);
@@ -70,7 +73,7 @@ export default async function NewsPage() {
     <div>
       <h1 className="text-2xl font-bold text-slate-900">资讯</h1>
       <p className="mt-2 text-sm text-slate-500">
-        来自 RSS 源的自动采集，每天更新。以下为最近 {items.length} 条。
+        来自 RSS 源的自动采集，AI 生成中文摘要与标签，每天更新。以下为最近 {items.length} 条。
       </p>
       {items.length === 0 ? (
         <p className="mt-8 text-sm text-slate-500">还没有采集到内容。运行一次采集（触发 /api/cron）后再来看。</p>
@@ -78,8 +81,9 @@ export default async function NewsPage() {
         <ul className="mt-6 space-y-3">
           {items.map((it) => (
             <li key={it.id} className="rounded-lg border border-slate-200 bg-white p-4 transition hover:border-sky-300">
-              <div className="flex items-center gap-2 text-xs text-slate-500">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                 <span className="rounded bg-sky-50 px-1.5 py-0.5 text-sky-700">{feedMap.get(it.feed_id) ?? "来源"}</span>
+                {it.category_ai && <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-emerald-700">{it.category_ai}</span>}
                 {it.published_at && <time dateTime={it.published_at}>{fmt(it.published_at)}</time>}
               </div>
               <a
@@ -88,12 +92,22 @@ export default async function NewsPage() {
                 rel="noopener noreferrer"
                 className="mt-1.5 block font-medium text-slate-900 transition hover:text-sky-700"
               >
-                {it.title}
+                {it.translated_title || it.title}
               </a>
+              {it.translated_title && it.translated_title !== it.title && (
+                <div className="mt-0.5 truncate text-xs text-slate-400">{it.title}</div>
+              )}
               {(it.summary_ai || it.content_html) && (
                 <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-slate-600">
-                  {truncate(it.summary_ai || it.content_html, 180)}
+                  {truncate(it.summary_ai || it.content_html, 160)}
                 </p>
+              )}
+              {it.tags_ai && it.tags_ai.length > 0 && (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {it.tags_ai.map((t) => (
+                    <span key={t} className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">#{t}</span>
+                  ))}
+                </div>
               )}
             </li>
           ))}
