@@ -49,3 +49,14 @@ drop trigger if exists items_set_updated_at on items;
 create trigger items_set_updated_at
   before update on items
   for each row execute function set_updated_at();
+
+-- ============================================
+-- 初始 RSS 源（可按需增删）
+-- ============================================
+insert into feeds (title, url, category) values
+  ('Hacker News 首页', 'https://hnrss.org/frontpage', '资讯'),
+  ('arXiv cs.AI', 'https://rss.arxiv.org/rss/cs.AI', '论文'),
+  ('Hugging Face 论文', 'https://huggingface.co/papers/rss', '论文'),
+  ('机器之心', 'https://www.jiqizhixin.com/rss', '资讯'),
+  ('Simon Willison', 'https://simonwillison.net/atom/everything/', '博客')
+on conflict (url) do nothing;

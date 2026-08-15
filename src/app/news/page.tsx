@@ -1,0 +1,96 @@
+import type { Metadata } from "next";
+import { getSupabase } from "@/lib/supabase";
+
+export const metadata: Metadata = { title: "资讯" };
+export const dynamic = "force-dynamic";
+
+interface NewsItem {
+  id: string;
+  title: string;
+  url: string;
+  published_at: string | null;
+  summary_ai: string | null;
+  content_html: string | null;
+  feeds: { title: string }[] | null;
+}
+
+function fmt(iso: string | null): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return new Intl.DateTimeFormat("zh-CN", { month: "long", day: "numeric" }).format(d);
+}
+
+function truncate(s: string | null, n: number): string {
+  if (!s) return "";
+  const t = s.replace(/\s+/g, " ").trim();
+  return t.length > n ? t.slice(0, n) + "…" : t;
+}
+
+export default async function NewsPage() {
+  let items: NewsItem[] = [];
+  let error: string | null = null;
+  try {
+    const sb = getSupabase();
+    const { data, error: err } = await sb
+      .from("items")
+      .select("id, title, url, published_at, summary_ai, content_html, feeds(title)")
+      .order("published_at", { ascending: false, nullsFirst: false })
+      .limit(100);
+    if (err) error = err.message;
+    else items = (data ?? []) as unknown as NewsItem[];
+  } catch (e) {
+    error = e instanceof Error ? e.message : String(e);
+  }
+
+  if (error) {
+    return (
+      <div>
+        <h1 className="text-2xl font-bold text-slate-900">资讯</h1>
+        <div className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-800">
+          <p className="font-medium">数据源尚未配置</p>
+          <p className="mt-1">{error}</p>
+          <p className="mt-2 text-amber-700">
+            请先创建 Supabase 项目、执行 supabase/schema.sql，并设置环境变量 SUPABASE_URL 与 SUPABASE_SERVICE_ROLE_KEY。
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <h1 className="text-2xl font-bold text-slate-900">资讯</h1>
+      <p className="mt-2 text-sm text-slate-500">
+        来自 RSS 源的自动采集，每天更新。以下为最近 {items.length} 条。
+      </p>
+      {items.length === 0 ? (
+        <p className="mt-8 text-sm text-slate-500">还没有采集到内容。运行一次采集（触发 /api/cron）后再来看。</p>
+      ) : (
+        <ul className="mt-6 space-y-3">
+          {items.map((it) => (
+            <li key={it.id} className="rounded-lg border border-slate-200 bg-white p-4 transition hover:border-sky-300">
+              <div className="flex items-center gap-2 text-xs text-slate-500">
+                <span className="rounded bg-sky-50 px-1.5 py-0.5 text-sky-700">{it.feeds?.[0]?.title ?? "来源"}</span>
+                {it.published_at && <time dateTime={it.published_at}>{fmt(it.published_at)}</time>}
+              </div>
+              <a
+                href={it.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1.5 block font-medium text-slate-900 transition hover:text-sky-700"
+              >
+                {it.title}
+              </a>
+              {(it.summary_ai || it.content_html) && (
+                <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-slate-600">
+                  {truncate(it.summary_ai || it.content_html, 180)}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

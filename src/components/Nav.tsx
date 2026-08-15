@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 const links = [
   { href: "/", label: "首页" },
   { href: "/posts", label: "文章" },
+  { href: "/news", label: "资讯" },
   { href: "/links", label: "精选导航" },
   { href: "/archive", label: "归档" },
   { href: "/tags", label: "标签" },
