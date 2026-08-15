@@ -40,6 +40,7 @@ export default async function NewsPage() {
     const { data: itemsData, error: itemErr } = await sb
       .from("items")
       .select("id, feed_id, title, url, published_at, summary_ai, translated_title, tags_ai, category_ai, content_html")
+      .not("summary_ai", "is", null)
       .order("published_at", { ascending: false, nullsFirst: false })
       .limit(100);
     if (itemErr) throw new Error(itemErr.message);
@@ -73,7 +74,7 @@ export default async function NewsPage() {
     <div>
       <h1 className="text-2xl font-bold text-slate-900">资讯</h1>
       <p className="mt-2 text-sm text-slate-500">
-        来自 RSS 源的自动采集，AI 生成中文摘要与标签，每天更新。以下为最近 {items.length} 条。
+        来自 RSS 源的自动采集，AI 生成中文摘要与标签，每天更新。以下为最近 {items.length} 条已翻译资讯。
       </p>
       {items.length === 0 ? (
         <p className="mt-8 text-sm text-slate-500">还没有采集到内容。运行一次采集（触发 /api/cron）后再来看。</p>

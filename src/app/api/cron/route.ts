@@ -20,7 +20,7 @@ export async function GET(req: Request) {
 
   try {
     const collect = await collectFeeds();
-    const limit = Math.min(Number(new URL(req.url).searchParams.get("limit") || "20"), 60);
+    const limit = Math.min(Number(new URL(req.url).searchParams.get("limit") || "20"), 200);
     const process = await processPendingItems(limit, 4);
     return NextResponse.json({ ok: true, collect, process });
   } catch (e) {
