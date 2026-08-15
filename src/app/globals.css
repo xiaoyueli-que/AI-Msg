@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+body {
+  @apply antialiased;
+}
+
+/* ---- 文章正文排版（手写，替代 @tailwindcss/typography） ---- */
+.prose {
+  line-height: 1.85;
+  font-size: 1rem;
+  color: rgb(51 65 85);
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose > :last-child {
+  margin-bottom: 0;
+}
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-weight: 600;
+  color: rgb(15 23 42);
+  line-height: 1.4;
+  margin-top: 2em;
+  margin-bottom: 0.75em;
+}
+.prose h1 { font-size: 1.75rem; }
+.prose h2 {
+  font-size: 1.4rem;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid rgb(226 232 240);
+}
+.prose h3 { font-size: 1.15rem; }
+.prose h4 { font-size: 1rem; }
+.prose p { margin: 1em 0; }
+.prose a {
+  color: rgb(3 105 161);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgb(125 211 252);
+}
+.prose a:hover { color: rgb(7 89 133); }
+.prose ul { list-style: disc; padding-left: 1.5em; margin: 1em 0; }
+.prose ol { list-style: decimal; padding-left: 1.5em; margin: 1em 0; }
+.prose li { margin: 0.35em 0; }
+.prose li::marker { color: rgb(148 163 184); }
+.prose blockquote {
+  border-left: 4px solid rgb(14 165 233);
+  background: rgb(240 249 255);
+  padding: 0.5em 1em;
+  margin: 1.25em 0;
+  color: rgb(71 85 105);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+.prose blockquote p { margin: 0.25em 0; }
+.prose code {
+  background: rgb(241 245 249);
+  border-radius: 0.3rem;
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+  color: rgb(190 18 60);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.prose pre {
+  background: rgb(15 23 42);
+  color: rgb(226 232 240);
+  border-radius: 0.6rem;
+  padding: 1em 1.25em;
+  overflow-x: auto;
+  margin: 1.25em 0;
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+.prose pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 1em;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25em 0;
+  font-size: 0.95em;
+  display: block;
+  overflow-x: auto;
+}
+.prose th {
+  background: rgb(248 250 252);
+  font-weight: 600;
+}
+.prose th,
+.prose td {
+  border: 1px solid rgb(226 232 240);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid rgb(226 232 240);
+  margin: 2em 0;
+}
+.prose img { border-radius: 0.5rem; }
+.prose strong { color: rgb(15 23 42); }

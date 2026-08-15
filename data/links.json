@@ -1,0 +1,264 @@
+{
+  "categories": [
+    {
+      "name": "资讯源",
+      "description": "每天扫一遍的 AI 新闻与动态",
+      "links": [
+        {
+          "title": "Hacker News",
+          "url": "https://news.ycombinator.com/",
+          "description": "技术社区头版，AI 相关讨论浓度高",
+          "tags": [
+            "news",
+            "英文"
+          ]
+        },
+        {
+          "title": "机器之心",
+          "url": "https://www.jiqizhixin.com/",
+          "description": "中文 AI 资讯与深度报道",
+          "tags": [
+            "news",
+            "中文"
+          ]
+        },
+        {
+          "title": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers",
+          "description": "每日热门论文速览，社区投票排序",
+          "tags": [
+            "papers"
+          ]
+        },
+        {
+          "title": "arXiv cs.AI",
+          "url": "https://arxiv.org/list/cs.AI/recent",
+          "description": "AI 方向最新预印本",
+          "tags": [
+            "papers"
+          ]
+        },
+        {
+          "title": "The Gradient",
+          "url": "https://thegradient.pub/",
+          "description": "偏学术视角的 AI 深度文章",
+          "tags": [
+            "深度"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "深度博客",
+      "description": "值得精读的个人博客与官方博客",
+      "links": [
+        {
+          "title": "Lil'Log (Lilian Weng)",
+          "url": "https://lilianweng.github.io/",
+          "description": "LLM/Agent 领域的高质量技术长文",
+          "tags": [
+            "llm",
+            "agent"
+          ]
+        },
+        {
+          "title": "Simon Willison's Weblog",
+          "url": "https://simonwillison.net/",
+          "description": "务实视角的 AI 应用观察，更新极勤",
+          "tags": [
+            "llm",
+            "应用"
+          ]
+        },
+        {
+          "title": "Andrej Karpathy Blog",
+          "url": "https://karpathy.ai/",
+          "description": "深度学习的经典讲解",
+          "tags": [
+            "深度学习"
+          ]
+        },
+        {
+          "title": "Anthropic Blog",
+          "url": "https://www.anthropic.com/research",
+          "description": "Agent 与模型能力研究，工程味浓",
+          "tags": [
+            "agent",
+            "官方"
+          ]
+        },
+        {
+          "title": "OpenAI Research",
+          "url": "https://openai.com/research/",
+          "description": "前沿模型与安全研究",
+          "tags": [
+            "官方"
+          ]
+        },
+        {
+          "title": "Google DeepMind Blog",
+          "url": "https://deepmind.google/discover/blog/",
+          "description": "DeepMind 研究进展",
+          "tags": [
+            "官方"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "工具与框架",
+      "description": "Agent 编排与 LLM 应用开发工具",
+      "links": [
+        {
+          "title": "LangChain / LangGraph",
+          "url": "https://www.langchain.com/",
+          "description": "应用与图编排框架，生态最大",
+          "tags": [
+            "framework",
+            "agent"
+          ]
+        },
+        {
+          "title": "LlamaIndex",
+          "url": "https://www.llamaindex.ai/",
+          "description": "以 RAG 和数据连接见长",
+          "tags": [
+            "rag",
+            "framework"
+          ]
+        },
+        {
+          "title": "CrewAI",
+          "url": "https://www.crewai.com/",
+          "description": "多角色 Agent 协作框架",
+          "tags": [
+            "agent",
+            "multi-agent"
+          ]
+        },
+        {
+          "title": "AutoGen",
+          "url": "https://microsoft.github.io/autogen/",
+          "description": "微软多 Agent 对话框架",
+          "tags": [
+            "agent",
+            "multi-agent"
+          ]
+        },
+        {
+          "title": "Dify",
+          "url": "https://dify.ai/",
+          "description": "可视化 LLM 应用编排平台，可自托管",
+          "tags": [
+            "low-code",
+            "中文"
+          ]
+        },
+        {
+          "title": "Ollama",
+          "url": "https://ollama.com/",
+          "description": "本地运行开源模型，一条命令",
+          "tags": [
+            "local",
+            "llm"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "学习课程",
+      "description": "系统学习 AI / LLM 的课程资源",
+      "links": [
+        {
+          "title": "DeepLearning.AI",
+          "url": "https://www.deeplearning.ai/",
+          "description": "吴恩达系列课程，含 LLM/Agent 短课",
+          "tags": [
+            "课程"
+          ]
+        },
+        {
+          "title": "Hugging Face Course",
+          "url": "https://huggingface.co/learn",
+          "description": "Transformers 与开源生态入门",
+          "tags": [
+            "课程"
+          ]
+        },
+        {
+          "title": "fast.ai",
+          "url": "https://www.fast.ai/",
+          "description": "实战导向的深度学习课程",
+          "tags": [
+            "课程"
+          ]
+        },
+        {
+          "title": "Karpathy: Neural Networks Zero to Hero",
+          "url": "https://karpathy.ai/zero-to-hero.html",
+          "description": "从零手写神经网络的经典视频课",
+          "tags": [
+            "视频"
+          ]
+        },
+        {
+          "title": "MIT 6.S191",
+          "url": "https://www.youtube.com/@MIT6S191",
+          "description": "MIT 深度学习导论公开课",
+          "tags": [
+            "视频",
+            "课程"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "论文与检索",
+      "description": "找论文、追研究前沿",
+      "links": [
+        {
+          "title": "arXiv",
+          "url": "https://arxiv.org/",
+          "description": "预印本平台，AI 研究的首发地",
+          "tags": [
+            "papers"
+          ]
+        },
+        {
+          "title": "Papers with Code",
+          "url": "https://paperswithcode.com/",
+          "description": "论文 + 代码 + 榜单",
+          "tags": [
+            "papers"
+          ]
+        },
+        {
+          "title": "Semantic Scholar",
+          "url": "https://www.semanticscholar.org/",
+          "description": "带引用图谱的学术检索",
+          "tags": [
+            "papers",
+            "搜索"
+          ]
+        },
+        {
+          "title": "Hugging Face Papers",
+          "url": "https://huggingface.co/papers",
+          "description": "社区策展的热门论文",
+          "tags": [
+            "papers"
+          ]
+        },
+        {
+          "title": "Connected Papers",
+          "url": "https://www.connectedpapers.com/",
+          "description": "可视化论文引用关系图",
+          "tags": [
+            "papers",
+            "工具"
+          ]
+        }
+      ]
+    }
+  ]
+}
