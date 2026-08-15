@@ -6,12 +6,12 @@ export const dynamic = "force-dynamic";
 
 interface NewsItem {
   id: string;
+  feed_id: string;
   title: string;
   url: string;
   published_at: string | null;
   summary_ai: string | null;
   content_html: string | null;
-  feeds: { title: string }[] | null;
 }
 
 function fmt(iso: string | null): string {
@@ -29,16 +29,24 @@ function truncate(s: string | null, n: number): string {
 
 export default async function NewsPage() {
   let items: NewsItem[] = [];
+  let feedMap = new Map<string, string>();
   let error: string | null = null;
+
   try {
     const sb = getSupabase();
-    const { data, error: err } = await sb
+    const { data: itemsData, error: itemErr } = await sb
       .from("items")
-      .select("id, title, url, published_at, summary_ai, content_html, feeds(title)")
+      .select("id, feed_id, title, url, published_at, summary_ai, content_html")
       .order("published_at", { ascending: false, nullsFirst: false })
       .limit(100);
-    if (err) error = err.message;
-    else items = (data ?? []) as unknown as NewsItem[];
+    if (itemErr) throw new Error(itemErr.message);
+    items = (itemsData ?? []) as unknown as NewsItem[];
+
+    const { data: feedsData, error: feedErr } = await sb.from("feeds").select("id, title");
+    if (feedErr) throw new Error(feedErr.message);
+    for (const f of feedsData ?? []) {
+      feedMap.set(f.id, f.title);
+    }
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
   }
@@ -71,7 +79,7 @@ export default async function NewsPage() {
           {items.map((it) => (
             <li key={it.id} className="rounded-lg border border-slate-200 bg-white p-4 transition hover:border-sky-300">
               <div className="flex items-center gap-2 text-xs text-slate-500">
-                <span className="rounded bg-sky-50 px-1.5 py-0.5 text-sky-700">{it.feeds?.[0]?.title ?? "来源"}</span>
+                <span className="rounded bg-sky-50 px-1.5 py-0.5 text-sky-700">{feedMap.get(it.feed_id) ?? "来源"}</span>
                 {it.published_at && <time dateTime={it.published_at}>{fmt(it.published_at)}</time>}
               </div>
               <a

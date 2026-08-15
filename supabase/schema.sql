@@ -56,7 +56,7 @@ create trigger items_set_updated_at
 insert into feeds (title, url, category) values
   ('Hacker News 首页', 'https://hnrss.org/frontpage', '资讯'),
   ('arXiv cs.AI', 'https://rss.arxiv.org/rss/cs.AI', '论文'),
-  ('Hugging Face 论文', 'https://huggingface.co/papers/rss', '论文'),
-  ('机器之心', 'https://www.jiqizhixin.com/rss', '资讯'),
+  ('Hugging Face Blog', 'https://huggingface.co/blog/feed.xml', '博客'),
+  ('The Gradient', 'https://thegradient.pub/rss/', '深度'),
   ('Simon Willison', 'https://simonwillison.net/atom/everything/', '博客')
 on conflict (url) do nothing;
